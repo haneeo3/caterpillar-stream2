@@ -1,0 +1,17 @@
+# Caterpillar Stream Configuration Example
+# Copy this file to terraform.tfvars and customize as needed
+
+# AWS Configuration
+aws_region = "us-east-1"  # Use us-east-1 for best Free Tier coverage
+environment = "dev"       # Environment name (dev, staging, prod)
+
+# Optional: Video Lifecycle Management
+# Uncomment to enable automatic video cleanup
+# enable_lifecycle_rules = true
+# video_retention_days = 30
+
+# Note: All other settings are optimized for AWS Free Tier
+# - Lambda: 128MB memory (minimum)
+# - S3: Standard storage class
+# - CloudWatch: 14-day log retention
+# - API Gateway: HTTP API with throttling

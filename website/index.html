@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caterpillar Stream - Short Video Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐛 Caterpillar Stream</h1>
+            <p>Share your short videos with the world</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <h2>Upload Video</h2>
+                <div class="upload-form">
+                    <input type="file" id="videoFile" accept="video/mp4,video/webm,video/quicktime" />
+                    <button id="uploadBtn" onclick="uploadVideo()">Upload Video</button>
+                    <div id="uploadProgress" class="progress-bar" style="display: none;">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <div id="uploadStatus"></div>
+                </div>
+            </section>
+
+            <!-- Video List Section -->
+            <section class="video-section">
+                <h2>Videos</h2>
+                <button id="refreshBtn" onclick="loadVideos()">Refresh</button>
+                <div id="videoList" class="video-grid">
+                    <p>Loading videos...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by AWS Serverless Architecture</p>
+        </footer>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <video id="modalVideo" controls width="100%" height="auto">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-info">
+                <h3 id="modalVideoTitle"></h3>
+                <p id="modalVideoDetails"></p>
+                <button id="deleteBtn" class="delete-btn" onclick="deleteCurrentVideo()">Delete Video</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
